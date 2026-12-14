@@ -23,13 +23,22 @@
   if (config.partyMap) $("partyMap").href = config.partyMap;
   ["scheduleOneTime","scheduleTwoTime","scheduleThreeTime","scheduleFourTime"].forEach((id,i)=>{if(config.schedule && config.schedule[i]) $(id).textContent=config.schedule[i];});
   const intro = $("intro"), invitation = $("invitation");
-  $("openInvitation").addEventListener("click", () => {
+  let invitationOpened = false;
+  const openInvitation = () => {
+    if (invitationOpened) return;
+    invitationOpened = true;
+    window.clearTimeout(autoOpenTimer);
+    $("introHint").textContent = "With love, let the celebration begin";
     intro.classList.add("is-opening");
     invitation.classList.add("is-visible");
     invitation.setAttribute("aria-hidden","false");
     window.setTimeout(()=>intro.classList.add("is-hidden"),2400);
     window.setTimeout(()=>invitation.scrollIntoView({behavior:"smooth"}),450);
-  });
+  };
+  $("openInvitation").addEventListener("click", openInvitation);
+  // Let guests enjoy the first dance; then reveal the invitation automatically.
+  const autoOpenTimer = window.setTimeout(openInvitation, 10500);
+
   const updateCountdown = () => {
     const diff = date.getTime() - Date.now();
     if (diff <= 0) { $("days").textContent="♡"; $("hours").textContent=""; $("minutes").textContent=""; $("countdownMessage").textContent="Today is the day!"; return; }
