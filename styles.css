@@ -53,3 +53,102 @@
 @media(max-width:760px){.intro-content{padding:16px 15px 24px}.dance-stage{height:clamp(240px,39vh,340px);margin-top:5px}.dancing-couple{width:min(112%,470px)}.intro-title h1{font-size:clamp(40px,11vw,56px)}.intro-title .intro-caption{font-size:14px}.intro-eyebrow{font-size:8px}.curtain-tie{display:block;top:54%;width:22px;height:60px}.tie-left{left:3%}.tie-right{right:3%}}
 @media(max-height:700px){.dance-stage{height:230px}.intro-title h1{font-size:40px;margin:8px 0}.intro-title .intro-caption{margin-bottom:10px}.intro .sound-note{margin-top:7px}.intro-eyebrow{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.dancing-couple,.bride,.groom,.bride-skirt,.bride-arm,.groom-arm,.joined-hands,.dress-trail,.dance-spark,.dance-halo,.intro-title>*{animation:none!important}}
+
+
+/* FIRST DANCE — a complete, repeating ballroom phrase rather than a gentle idle sway. */
+.dancing-couple{animation:coupleChoreography 8.8s cubic-bezier(.45,0,.55,1) infinite;transform-origin:51% 78%}
+.bride{animation:brideChoreography 8.8s cubic-bezier(.45,0,.55,1) infinite;transform-origin:230px 205px}
+.groom{animation:groomChoreography 8.8s cubic-bezier(.45,0,.55,1) infinite;transform-origin:316px 240px}
+.bride-skirt{animation:skirtChoreography 4.4s ease-in-out infinite;transform-origin:235px 205px}
+.bride-arm{animation:brideArmChoreography 8.8s ease-in-out infinite;transform-origin:247px 137px}
+.groom-arm{animation:groomArmChoreography 8.8s ease-in-out infinite;transform-origin:334px 137px}
+.joined-hands{animation:joinedHandsChoreography 8.8s ease-in-out infinite;transform-origin:310px 110px}
+.groom-legs{transform-origin:310px 250px;animation:groomFootwork 8.8s ease-in-out infinite}
+.dress-trail{animation:trailChoreography 4.4s ease-in-out infinite;transform-origin:190px 300px}
+.dance-halo{animation:haloPulse 4.4s ease-in-out infinite}
+.stage-light-left{animation:lightSweep 8.8s ease-in-out infinite alternate}
+.stage-light-right{animation:lightSweep 8.8s ease-in-out infinite alternate-reverse}
+.dance-stage:after{content:"";position:absolute;z-index:1;bottom:3%;left:27%;width:46%;height:13px;border-radius:50%;background:rgba(255,218,173,.22);filter:blur(13px);animation:floorGlow 8.8s ease-in-out infinite}
+@keyframes coupleChoreography{
+  0%,100%{transform:translate3d(0,2px,0) rotate(-1deg) scale(1)}
+  12%{transform:translate3d(-9px,-3px,0) rotate(-3deg) scale(1.015)}
+  25%{transform:translate3d(8px,-7px,0) rotate(2deg) scale(1.025)}
+  38%{transform:translate3d(12px,0,0) rotate(4deg) scale(1.015)}
+  52%{transform:translate3d(0,-9px,0) rotate(-2deg) scale(1.035)}
+  66%{transform:translate3d(-8px,2px,0) rotate(-5deg) scale(1.015)}
+  78%{transform:translate3d(-3px,-5px,0) rotate(1deg) scale(1.025)}
+  90%{transform:translate3d(5px,0,0) rotate(2deg) scale(1.01)}
+}
+@keyframes brideChoreography{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  12%{transform:rotate(5deg) translateY(-3px)}
+  25%{transform:rotate(-7deg) translateY(-7px)}
+  38%{transform:rotate(9deg) translateY(-2px)}
+  52%{transform:rotate(178deg) translateY(-5px)}
+  66%{transform:rotate(188deg) translateY(0)}
+  78%{transform:rotate(8deg) translateY(-4px)}
+  90%{transform:rotate(-4deg) translateY(-1px)}
+}
+@keyframes groomChoreography{
+  0%,100%{transform:rotate(1deg) translateY(0)}
+  12%{transform:rotate(-4deg) translateY(1px)}
+  25%{transform:rotate(5deg) translateY(-4px)}
+  38%{transform:rotate(-7deg) translateY(1px)}
+  52%{transform:rotate(-3deg) translateY(-7px)}
+  66%{transform:rotate(4deg) translateY(0)}
+  78%{transform:rotate(-5deg) translateY(-3px)}
+  90%{transform:rotate(2deg) translateY(0)}
+}
+@keyframes skirtChoreography{
+  0%,100%{transform:rotate(-2deg) scaleX(1)}
+  25%{transform:rotate(7deg) scaleX(1.09)}
+  50%{transform:rotate(-12deg) scaleX(1.16) scaleY(1.02)}
+  75%{transform:rotate(5deg) scaleX(1.08)}
+}
+@keyframes brideArmChoreography{
+  0%,100%{transform:rotate(-5deg)}
+  15%{transform:rotate(12deg)}
+  30%{transform:rotate(-12deg)}
+  48%{transform:rotate(18deg)}
+  62%{transform:rotate(-8deg)}
+  78%{transform:rotate(10deg)}
+}
+@keyframes groomArmChoreography{
+  0%,100%{transform:rotate(2deg)}
+  15%{transform:rotate(-12deg)}
+  30%{transform:rotate(10deg)}
+  48%{transform:rotate(-16deg)}
+  62%{transform:rotate(7deg)}
+  78%{transform:rotate(-8deg)}
+}
+@keyframes joinedHandsChoreography{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  25%{transform:rotate(8deg) translateY(-5px)}
+  50%{transform:rotate(-7deg) translateY(-9px)}
+  75%{transform:rotate(5deg) translateY(-3px)}
+}
+@keyframes groomFootwork{
+  0%,100%{transform:translateX(0) rotate(0)}
+  12%{transform:translateX(-5px) rotate(-1deg)}
+  25%{transform:translateX(5px) rotate(2deg)}
+  38%{transform:translateX(8px) rotate(3deg)}
+  52%{transform:translateX(-2px) rotate(-2deg)}
+  66%{transform:translateX(-7px) rotate(-3deg)}
+  78%{transform:translateX(3px) rotate(1deg)}
+  90%{transform:translateX(1px) rotate(0)}
+}
+@keyframes trailChoreography{
+  0%,100%{transform:skewX(-2deg) rotate(-1deg);opacity:.3}
+  50%{transform:skewX(8deg) rotate(3deg);opacity:.68}
+}
+@keyframes floorGlow{
+  0%,100%{transform:scaleX(.82);opacity:.45}
+  50%{transform:scaleX(1.2);opacity:.9}
+}
+@media(max-width:760px){
+ .dancing-couple{width:min(112%,470px)}
+ .dance-stage:after{left:22%;width:56%}
+}
+@media(prefers-reduced-motion:reduce){
+ .dancing-couple,.bride,.groom,.bride-skirt,.bride-arm,.groom-arm,.joined-hands,.groom-legs,.dress-trail,.dance-stage:after{animation:none!important}
+}
