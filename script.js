@@ -37,7 +37,7 @@
   };
   $("openInvitation").addEventListener("click", openInvitation);
   // Let guests enjoy the first dance; then reveal the invitation automatically.
-  const autoOpenTimer = window.setTimeout(openInvitation, 10500);
+  const autoOpenTimer = window.setTimeout(openInvitation, 15000);
 
   const updateCountdown = () => {
     const diff = date.getTime() - Date.now();
