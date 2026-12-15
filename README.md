@@ -1,26 +1,35 @@
 # Wedding Invitation
 
-A cinematic, mobile-first digital wedding invitation inspired by the supplied red-curtain / gold-particle reference video.
+A cinematic, mobile-first wedding invitation inspired by the supplied red-velvet, gold-foil and unfolding-phone invitation reference.
 
-## Preview locally
-Open `index.html` in a browser. No build step or package installation is required.
+## Experience
+- A gold-foil invitation cover with a tap-to-open reveal.
+- A second scene featuring an animated illustrated first dance.
+- A scrollable invitation with the couple's message, live calendar, countdown, schedule, venues and RSVP.
+- Full-screen presentation on phones and a framed phone preview on larger screens.
+- No build step, framework, or external image dependency.
 
 ## Personalize
+
 Edit `config.js`:
-- Couple names
-- Wedding date (`YYYY-MM-DD`)
-- RSVP deadline
-- Ceremony and reception details / map links
-- Schedule
-- RSVP email address
+- `names`: the couple's names.
+- `date`: wedding date in `YYYY-MM-DD` format.
+- `rsvpDeadline`: reply deadline.
+- `ceremonyTime`, `ceremonyPlace`, `ceremonyMap`.
+- `partyTime`, `partyPlace`, `partyMap`.
+- `schedule`: four event times.
+- `rsvpEmail`: the email address that should receive replies.
 
-The sample names, venues and date are demonstration content. Replace them before sharing the invitation.
+The current names, date and venue details are sample content. Replace them before sharing the invitation.
 
-## RSVP behavior
-The form validates the guest's response and opens their email application with a prefilled RSVP. Add the couple's email in `config.js` to activate this flow. For a production multi-couple invitation product, connect a server-side RSVP endpoint or database; do not put private credentials in browser code.
+## RSVP
+
+The form validates the required fields and opens the guest's email application with a prefilled reply. Set `rsvpEmail` in `config.js` to activate it. For stored RSVPs or guest management, connect a secure server-side endpoint; never place private credentials in browser code.
 
 ## Deploy
-This is a static website and can be hosted on GitHub Pages, Hostinger, Netlify or any standard static web host. Enable GitHub Pages from **Settings → Pages** and select the `main` branch / root folder.
 
-## Accessibility and performance
-Includes responsive layouts, semantic sections, keyboard-operable controls, reduced-motion support, no JavaScript framework, and a lightweight canvas particle effect. Google Fonts and the sample hero photograph load from external services.
+This is a static site. It can be hosted on GitHub Pages, Hostinger, Netlify or another static web host. GitHub Pages deploys automatically from `main`.
+
+## Accessibility
+
+The page includes semantic sections, keyboard-operable controls, responsive layouts and reduced-motion support. The first-dance scene is an original SVG illustration animated with CSS, so it stays lightweight on mobile.
